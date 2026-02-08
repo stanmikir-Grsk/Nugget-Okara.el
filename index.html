@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nugget Okara - Gurih & Hemat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Fredoka+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-image: url('https://images.unsplash.com/photo-1591382386627-349b692688ff?q=80&w=1974&auto=format&fit=crop');
+            background-size: cover;
+            background-attachment: fixed;
+            color: #333;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .wood-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1629198720836-0f7d2d6e7652?q=80&w=1974&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.9;
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="wood-overlay"></div>
+    <div class="container">
+        <!-- Konten akan dimasukkan di sini -->
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</body>
+</html>
+<!-- Header & Logo -->
+<header class="header">
+    <div class="logo-container">
+        <div class="penguin-icon">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+                <circle cx="50" cy="35" r="25" fill="white" stroke="#2c3e50" stroke-width="2"/>
+                <ellipse cx="50" cy="70" rx="30" ry="35" fill="white" stroke="#2c3e50" stroke-width="2"/>
+                <circle cx="40" cy="30" r="5" fill="#2c3e50"/>
+                <circle cx="60" cy="30" r="5" fill="#2c3e50"/>
+                <ellipse cx="50" cy="40" rx="8" ry="4" fill="#e74c3c"/>
+                <path d="M35,55 Q50,70 65,55" stroke="#2c3e50" stroke-width="3" fill="none"/>
+                <circle cx="35" cy="80" r="7" fill="#2c3e50"/>
+                <circle cx="65" cy="80" r="7" fill="#2c3e50"/>
+                <path d="M45,20 L55,15 L55,25 Z" fill="#ff9f1c"/>
+            </svg>
+        </div>
+        <h1 class="main-title">NUGGET OKARA</h1>
+        <div class="tagline">Gurih di Luar, Lembut di Dalam</div>
+    </div>
+</header>
+
+<style>
+    .header {
+        text-align: center;
+        padding: 30px 20px;
+        margin-bottom: 30px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(90deg, 
+            #87CEEB, #ADD8E6, #B0E0E6, #AFEEEE, 
+            #E0FFFF, #F0FFFF, #87CEEB);
+    }
+    
+    .main-title {
+        font-family: 'Fredoka One', cursive;
+        font-size: 4.5rem;
+        background: linear-gradient(135deg, 
+            #87CEEB 0%, #B0E0E6 25%, 
+            #E0FFFF 50%, #AFEEEE 75%, 
+            #87CEEB 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-shadow: 0 5px 15px rgba(135, 206, 235, 0.3);
+        margin: 20px 0 10px;
+        letter-spacing: 2px;
+        animation: pulse 3s infinite alternate;
+    }
+    
+    @keyframes pulse {
+        0% { filter: brightness(1); }
+        100% { filter: brightness(1.2); }
+    }
+    
+    .tagline {
+        font-size: 1.5rem;
+        color: #f8f9fa;
+        font-weight: 600;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    }
+    
+    .penguin-icon {
+        display: inline-block;
+        animation: float 6s ease-in-out infinite;
+        filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.3));
+    }
+    
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+    }
+</style>
+<!-- Galeri Gambar dengan Proteksi Password -->
+<section class="gallery-section">
+    <h2 class="section-title">Galeri Nugget Okara</h2>
+    <p class="section-subtitle">Masukkan password untuk melihat gambar eksklusif</p>
+    
+    <div class="password-container">
+        <input type="password" id="imagePassword" placeholder="Masukkan password..." class="password-input">
+        <button onclick="checkPassword()" class="password-btn">
+            <i class="fas fa-key"></i> Buka Gambar
+        </button>
+        <div id="passwordMessage" class="message"></div>
+    </div>
+    
+    <div id="imageGallery" class="image-gallery">
+        <!-- Gambar default akan muncul di sini -->
+        <div class="default-image">
+            <div class="placeholder-image">
+                <i class="fas fa-lock fa-3x"></i>
+                <p>Gambar terkunci</p>
+                <p class="hint">Password: nugget66</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .gallery-section {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(8px);
+        border-radius: 20px;
+        padding: 30px;
+        margin: 40px 0;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    }
+    
+    .section-title {
+        font-size: 2.2rem;
+        color: #ffffff;
+        text-align: center;
+        margin-bottom: 10px;
+        font-weight: 700;
+        text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    }
+    
+    .section-subtitle {
+        text-align: center;
+        color: #d1ecf1;
+        margin-bottom: 25px;
+        font-size: 1.1rem;
+    }
+    
+    .password-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+    }
+    
+    .password-input {
+        padding: 15px 20px;
+        border-radius: 50px;
+        border: 2px solid #87CEEB;
+        background: rgba(255, 255, 255, 0.9);
+        font-size: 1.1rem;
+        width: 300px;
+        max-width: 100%;
+        transition: all 0.3s;
+    }
+    
+    .password-input:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(135, 206, 235, 0.5);
+        transform: scale(1.02);
+    }
+    
+    .password-btn {
+        padding: 15px 30px;
+        background: linear-gradient(135deg, #3498db, #2980b9);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .password-btn:hover {
+        background: linear-gradient(135deg, #2980b9, #1f639b);
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(41, 128, 185, 0.4);
+    }
+    
+    .message {
+        width: 100%;
+        text-align: center;
+        margin-top: 15px;
+        font-weight: 600;
+        min-height: 24px;
+    }
+    
+    .image-gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 25px;
+        margin-top: 20px;
+    }
+    
+    .placeholder-image {
+        background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(200,200,200,0.05));
+        border-radius: 15px;
+        padding: 60px 20px;
+        text-align: center;
+        color: #ecf0f1;
+        border: 2px dashed #87CEEB;
+        grid-column: 1 / -1;
+    }
+    
+    .placeholder-image i {
+        color: #3498db;
+        margin-bottom: 15px;
+    }
+    
+    .placeholder-image .hint {
+        font-size: 0.9rem;
+        color: #bdc3c7;
+        margin-top: 10px;
+    }
+</style>
+<script>
+    // Data gambar nugget (akan ditampilkan setelah password benar)
+    const nuggetImages = [
+        {
+            url: 'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?q=80&w=2070&auto=format&fit=crop',
+            alt: 'Nugget Okara goreng renyah',
+            desc: 'Nugget Okara goreng dengan tekstur renyah di luar'
+        },
+        {
+            url: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?q=80&w=1925&auto=format&fit=crop',
+            alt: 'Nugget Okara siap saji',
+            desc: 'Sajian nugget Okara hangat dengan cita rasa lezat'
+        },
+        {
+            url: 'https://images.unsplash.com/photo-1610399214653-6c8d39fabea7?q=80&w=2070&auto=format&fit=crop',
+            alt: 'Nugget Okara beku kemasan',
+            desc: 'Kemasan nugget Okara beku, praktis untuk stok'
+        },
+        {
+            url: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?q=80&w=2070&auto=format&fit=crop',
+            alt: 'Nugget Okara dengan saus',
+            desc: 'Nugget Okara disajikan dengan saus spesial'
+        }
+    ];
+    
+    // Password yang valid
+    const correctPassword = 'nugget66';
+    
+    // Fungsi untuk memeriksa password
+    function checkPassword() {
+        const passwordInput = document.getElementById('imagePassword');
+        const messageDiv = document.getElementById('passwordMessage');
+        const galleryDiv = document.getElementById('imageGallery');
+        
+        if (passwordInput.value === correctPassword) {
+            messageDiv.innerHTML = '<span style="color:#2ecc71;"><i class="fas fa-check-circle"></i> Password benar! Gambar ditampilkan...</span>';
+            messageDiv.classList.add('success');
+            
+            // Kosongkan galeri
+            galleryDiv.innerHTML = '';
+            
+            // Tambahkan gambar dari data nuggetImages
+            nuggetImages.forEach((image, index) => {
+                const imageCard = document.createElement('div');
+                imageCard.className = 'image-card';
+                imageCard.innerHTML = `
+                    <div class="image-wrapper">
+                        <img src="${image.url}" alt="${image.alt}" loading="lazy">
+                        <div class="image-overlay">
+                            <p>${image.desc}</p>
+                        </div>
+                    </div>
+                    <div class="image-label">Gambar ${index + 1}</div>
+                `;
+                galleryDiv.appendChild(imageCard);
+            });
+            
+            // Tambahkan animasi
+            gsap.from('.image-card', {
+                duration: 0.8,
+                y: 50,
+                opacity: 0,
+                stagger: 0.2,
+                ease: "back.out(1.7)"
+            });
+            
+            // Reset password field
+            passwordInput.value = '';
+            
+        } else {
+            messageDiv.innerHTML = '<span style="color:#e74c3c;"><i class="fas fa-times-circle"></i> Password salah! Coba lagi.</span>';
+            messageDiv.classList.add('error');
+            
+            // Animasi shake
+            gsap.to(passwordInput, {
+                duration: 0.3,
+                x: [-10, 10, -10, 10, 0],
+                ease: "power1.inOut"
+            });
+        }
+        
+        // Hapus pesan setelah 5 detik
+        setTimeout(() => {
+            messageDiv.innerHTML = '';
+            messageDiv.classList.remove('success', 'error');
+        }, 5000);
+    }
+    
+    // Event listener untuk Enter key
+    document.getElementById('imagePassword').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            checkPassword();
+        }
+    });
+</script>
+
+<style>
+    .image-card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        transition: transform 0.4s, box-shadow 0.4s;
+    }
+    
+    .image-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    }
+    
+    .image-wrapper {
+        position: relative;
+        height: 250px;
+        overflow: hidden;
+    }
+    
+    .image-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s;
+    }
+    
+    .image-card:hover .image-wrapper img {
+        transform: scale(1.05);
+    }
+    
+    .image-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(0, 0, 0, 0.7);
+        color: white;
+        padding: 15px;
+        transform: translateY(100%);
+        transition: transform 0.4s;
+    }
+    
+    .image-card:hover .image-overlay {
+        transform: translateY(0);
+    }
+    
+    .image-label {
+        padding: 15px;
+        text-align: center;
+        font-weight: 600;
+        color: #2c3e50;
+        background: #f8f9fa;
+    }
+</style>
+<!-- Komposisi Bahan -->
+<section class="composition-section">
+    <h2 class="section-title">Komposisi Bahan</h2>
+    <p class="section-subtitle">100% bahan alami berkualitas</p>
+    
+    <div class="composition-container">
+        <div class="ingredient-card">
+            <div class="ingredient-icon" style="background-color: #f1c40f;">
+                <i class="fas fa-seedling"></i>
+            </div>
+            <h3>Okara</h3>
+            <p>Ampas Kedelai</p>
+        </div>
+        
+        <div class="ingredient-card">
+            <div class="ingredient-icon" style="background-color: #e74c3c;">
+                <i class="fas fa-drumstick-bite"></i>
+            </div>
+            <h3>Ayam Giling</h3>
+            <p>Pilihan Terbaik</p>
+        </div>
+        
+        <div class="ingredient-card">
+            <div class="ingredient-icon" style="background-color: #f39c12;">
+                <i class="fas fa-egg"></i>
+            </div>
+            <h3>Telur</h3>
+            <p>Segar & Berkualitas</p>
+        </div>
+        
+        <div class="ingredient-card">
+            <div class="ingredient-icon" style="background-color: #3498db;">
+                <i class="fas fa-tint"></i>
+            </div>
+            <h3>Air</h3>
+            <p>Bersih & Murni</p>
+        </div>
+        
+        <div class="ingredient-card">
+            <div class="ingredient-icon" style="background-color: #2ecc71;">
+                <i class="fas fa-mortar-pestle"></i>
+            </div>
+            <h3>Garam</h3>
+            <p>Perasa Alami</p>
+        </div>
+        
+        <div class="ingredient-card">
+            <div class="ingredient-icon" style="background-color: #9b59b6;">
+                <i class="fas fa-wheat-alt"></i>
+            </div>
+            <h3>Tepung Maizena</h3>
+            <p>Untuk Tekstur</p>
+        </div>
+        
+        <div class="ingredient-card">
+            <div class="ingredient-icon" style="background-color: #1abc9c;">
+                <i class="fas fa-bread-slice"></i>
+            </div>
+            <h3>Tepung Tapioka</h3>
+            <p>Pengikat Alami</p>
+        </div>
+        
+        <div class="ingredient-card">
+            <div class="ingredient-icon" style="background-color: #d35400;">
+                <i class="fas fa-cookie-bite"></i>
+            </div>
+            <h3>Tepung Roti (Panir)</h3>
+            <p>Kerenyahan Luar</p>
+        </div>
+        
+        <div class="ingredient-card">
+            <div class="ingredient-icon" style="background-color: #7f8c8d;">
+                <i class="fas fa-star"></i>
+            </div>
+            <h3>MSG (Penguat Rasa)</h3>
+            <p>Sedikit untuk Cita Rasa</p>
+        </div>
+    </div>
+    
+    <div class="composition-note">
+        <i class="fas fa-heart"></i>
+        <p>Semua bahan dipilih dengan standar kualitas tertinggi untuk menghasilkan nugget Okara terbaik!</p>
+    </div>
+</section>
+
+<style>
+    .composition-section {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(8px);
+        border-radius: 20px;
+        padding: 40px 30px;
+        margin: 40px 0;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    }
+    
+    .composition-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 25px;
+        margin: 40px 0;
+    }
+    
+    .ingredient-card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        padding: 25px 15px;
+        text-align: center;
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.4s;
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+    }
+    
+    .ingredient-card:hover {
+        transform: translateY(-10px) scale(1.05);
+        box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+    }
+    
+    .ingredient-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(90deg, #87CEEB, #B0E0E6, #E0FFFF);
+    }
+    
+    .ingredient-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 15px;
+        font-size: 1.8rem;
+        color: white;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    .ingredient-card h3 {
+        font-size: 1.2rem;
+        color: #2c3e50;
+        margin-bottom: 5px;
+        font-weight: 700;
+    }
+    
+    .ingredient-card p {
+        color: #7f8c8d;
+        font-size: 0.95rem;
+    }
+    
+    .composition-note {
+        background: linear-gradient(135deg, rgba(52, 152, 219, 0.2), rgba(41, 128, 185, 0.2));
+        border-radius: 15px;
+        padding: 20px;
+        margin-top: 40px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        border-left: 5px solid #3498db;
+    }
+    
+    .composition-note i {
+        font-size: 2rem;
+        color: #e74c3c;
+        flex-shrink: 0;
+    }
+    
+    .composition-note p {
+        color: #ecf0f1;
+        font-size: 1.1rem;
+        font-weight: 500;
+    }
+</style>
+<!-- Stiker Penguin dan Slogan -->
+<section class="slogan-section">
+    <div class="penguin-sticker">
+        <div class="penguin-body">
+            <div class="penguin-face">
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="beak"></div>
+            </div>
+            <div class="penguin-belly"></div>
+            <div class="flipper left"></div>
+            <div class="flipper right"></div>
+            <div class="foot left"></div>
+            <div class="foot right"></div>
+        </div>
+        <div class="speech-bubble">
+            <p>Gurih di luar,<br>Lembut di dalam!</p>
+        </div>
+    </div>
+    
+    <div class="slogan-container">
+        <div class="slogan-card" style="background: linear-gradient(135deg, #3498db, #2980b9);">
+            <i class="fas fa-utensils"></i>
+            <h3>Enak + Hemat</h3>
+            <p>Rasa premium dengan harga terjangkau</p>
+        </div>
+        
+        <div class="slogan-card" style="background: linear-gradient(135deg, #2ecc71, #27ae60);">
+            <i class="fas fa-snowflake"></i>
+            <h3>Frozen - Praktis</h3>
+            <p>Tinggal goreng, siap santap!</p>
+        </div>
+        
+        <div class="slogan-card" style="background: linear-gradient(135deg, #e74c3c, #c0392b);">
+            <i class="fas fa-wallet"></i>
+            <h3>Mulai dari 3K-5K</h3>
+            <p>Harga spesial untuk semua kalangan</p>
+        </div>
+    </div>
+</section>
+
+<style>
+    .slogan-section {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border-radius: 25px;
+        padding: 50px 30px;
+        margin: 50px 0;
+        border: 2px solid rgba(255, 255, 255, 0.15);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .slogan-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at 20% 80%, rgba(135, 206, 235, 0.1) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 20%, rgba(176, 224, 230, 0.1) 0%, transparent 50%);
+    }
+    
+    .penguin-sticker {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 50px;
+        position: relative;
+    }
+    
+    .penguin-body {
+        width: 150px;
+        height: 180px;
+        background: linear-gradient(145deg, #2c3e50, #1a252f);
+        border-radius: 50% 50% 45% 45%;
+        position: relative;
+        animation: penguin-waddle 4s ease-in-out infinite;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        z-index: 2;
+    }
+    
+    @keyframes penguin-waddle {
+        0%, 100% { transform: rotate(0deg); }
+        25% { transform: rotate(-5deg); }
+        75% { transform: rotate(5deg); }
+    }
+    
+    .penguin-face {
+        position: absolute;
+        top: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 70px;
+    }
+    
+    .eye {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: white;
+        border-radius: 50%;
+        top: 10px;
+    }
+    
+    .eye.left {
+        left: 20px;
+    }
+    
+    .eye.right {
+        right: 20px;
+    }
+    
+    .eye::after {
+        content: '';
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: #2c3e50;
+        border-radius: 50%;
+        top: 5px;
+        left: 5px;
+    }
+    
+    .beak {
+        position: absolute;
+        width: 30px;
+        height: 20px;
+        background: #ff9f1c;
+        border-radius: 50% 50% 50% 0;
+        top: 35px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    
+    .penguin-belly {
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        background: white;
+        border-radius: 50%;
+        top: 70px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    
+    .flipper {
+        position: absolute;
+        width: 40px;
+        height: 60px;
+        background: #2c3e50;
+        border-radius: 50%;
+        top: 70px;
+    }
+    
+    .flipper.left {
+        left: -15px;
+        transform: rotate(30deg);
+        animation: flipper-left 2s ease-in-out infinite;
+    }
+    
+    .flipper.right {
+        right: -15px;
+        transform: rotate(-30deg);
+        animation: flipper-right 2s ease-in-out infinite;
+    }
+    
+    @keyframes flipper-left {
+        0%, 100% { transform: rotate(30deg); }
+        50% { transform: rotate(10deg); }
+    }
+    
+    @keyframes flipper-right {
+        0%, 100% { transform: rotate(-30deg); }
+        50% { transform: rotate(-10deg); }
+    }
+    
+    .foot {
+        position: absolute;
+        width: 30px;
+        height: 20px;
+        background: #ff9f1c;
+        border-radius: 50% 50% 0 0;
+        bottom: 10px;
+    }
+    
+    .foot.left {
+        left: 40px;
+    }
+    
+    .foot.right {
+        right: 40px;
+    }
+    
+    .speech-bubble {
+        position: absolute;
+        background: white;
+        padding: 20px;
+        border-radius: 20px;
+        left: 180px;
+        top: 30px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        animation: bubble-float 3s ease-in-out infinite;
+        z-index: 1;
+    }
+    
+    .speech-bubble::before {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 0;
+        border-left: 15px solid transparent;
+        border-right: 15px solid white;
+        border-top: 15px solid transparent;
+        border-bottom: 15px solid transparent;
+        left: -25px;
+        top: 30px;
+    }
+    
+    .speech-bubble p {
+        color: #2c3e50;
+        font-weight: 700;
+        font-size: 1.3rem;
+        margin: 0;
+        text-align: center;
+    }
+    
+    @keyframes bubble-float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+    
+    .slogan-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+    }
+    
+    .slogan-card {
+        border-radius: 20px;
+        padding: 30px;
+        text-align: center;
+        color: white;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        transition: all 0.4s;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .slogan-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    }
+    
+    .slogan-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+        transform: translateX(-100%);
+    }
+    
+    .slogan-card:hover::before {
+        animation: shine 1.5s ease-out;
+    }
+    
+    @keyframes shine {
+        100% { transform: translateX(100%); }
+    }
+    
+    .slogan-card i {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        opacity: 0.9;
+    }
+    
+    .slogan-card h3 {
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+        font-weight: 800;
+    }
+    
+    .slogan-card p {
+        font-size: 1.1rem;
+        opacity: 0.9;
+    }
+</style>
+<!-- Harga dan Call to Action -->
+<section class="pricing-section">
+    <div class="pricing-header">
+        <h2 class="section-title">Harga Spesial</h2>
+        <p class="section-subtitle">Dapatkan sekarang dengan harga terbaik!</p>
+    </div>
+    
+    <div class="price-display">
+        <div class="price-tag">
+            <div class="price-main">Mulai dari</div>
+            <div class="price-amount">
+                <span class="currency">Rp</span>
+                <span class="number">3K</span>
+                <span class="separator">-</span>
+                <span class="number">5K</span>
+            </div>
+            <div class="price-note">Per kemasan</div>
+        </div>
+        
+        <div class="price-features">
+            <div class="feature">
+                <i class="fas fa-check-circle"></i>
+                <span>100% Halal</span>
+            </div>
+            <div class="feature">
+                <i class="fas fa-check-circle"></i>
+                <span>Tanpa Pengawet</span>
+            </div>
+            <div class="feature">
+                <i class="fas fa-check-circle"></i>
+                <span>Bisa COD</span>
+            </div>
+            <div class="feature">
+                <i class="fas fa-check-circle"></i>
+                <span>Gratis Ongkir*</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="cta-container">
+        <button class="cta-button whatsapp-btn" onclick="openWhatsApp()">
+            <i class="fab fa-whatsapp"></i> Pesan via WhatsApp
+        </button>
+        <button class="cta-button instagram-btn" onclick="openInstagram()">
+            <i class="fab fa-instagram"></i> Follow Instagram
+        </button>
+    </div>
+    
+    <div class="disclaimer">
+        <p><i class="fas fa-info-circle"></i> *Gratis ongkir untuk pembelian minimal 5 kemasan dalam area tertentu.</p>
+    </div>
+</section>
+
+<style>
+    .pricing-section {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(10px);
+        border-radius: 25px;
+        padding: 50px 30px;
+        margin: 50px 0;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        text-align: center;
+    }
+    
+    .price-display {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        padding: 40px;
+        margin: 40px auto;
+        max-width: 600px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .price-display::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(90deg, #87CEEB, #B0E0E6, #E0FFFF, #B0E0E6, #87CEEB);
+    }
+    
+    .price-tag {
+        margin-bottom: 30px;
+    }
+    
+    .price-main {
+        font-size: 1.5rem;
+        color: #7f8c8d;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+    
+    .price-amount {
+        font-size: 5rem;
+        font-weight: 900;
+        color: #2c3e50;
+        margin: 20px 0;
+        display: flex;
+        justify-content: center;
+        align-items: baseline;
+        gap: 10px;
+    }
+    
+    .currency {
+        font-size: 2.5rem;
+        color: #27ae60;
+    }
+    
+    .number {
+        background: linear-gradient(135deg, #27ae60, #2ecc71);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-shadow: 0 3px 5px rgba(39, 174, 96, 0.2);
+    }
+    
+    .separator {
+        color: #7f8c8d;
+        font-weight: 300;
+    }
+    
+    .price-note {
+        font-size: 1.2rem;
+        color: #7f8c8d;
+        font-style: italic;
+    }
+    
+    .price-features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-top: 40px;
+    }
+    
+    .feature {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-size: 1.2rem;
+        color: #2c3e50;
+        font-weight: 600;
+    }
+    
+    .feature i {
+        color: #27ae60;
+        font-size: 1.5rem;
+    }
+    
+    .cta-container {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin: 50px 0 30px;
+        flex-wrap: wrap;
+    }
+    
+    .cta-button {
+        padding: 20px 40px;
+        border-radius: 50px;
+        border: none;
+        font-size: 1.3rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        min-width: 250px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+    
+    .whatsapp-btn {
+        background: linear-gradient(135deg, #25D366, #128C7E);
+        color: white;
+    }
+    
+    .whatsapp-btn:hover {
+        background: linear-gradient(135deg, #128C7E, #075E54);
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px rgba(18, 140, 126, 0.3);
+    }
+    
+    .instagram-btn {
+        background: linear-gradient(135deg, #833AB4, #E1306C, #FCAF45);
+        color: white;
+    }
+    
+    .instagram-btn:hover {
+        background: linear-gradient(135deg, #FCAF45, #E1306C, #833AB4);
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px rgba(131, 58, 180, 0.3);
+    }
+    
+    .disclaimer {
+        background: rgba(52, 152, 219, 0.1);
+        border-radius: 10px;
+        padding: 15px;
+        margin-top: 30px;
+        display: inline-block;
+    }
+    
+    .disclaimer p {
+        color: #ecf0f1;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+    }
+    
+    .disclaimer i {
+        color: #3498db;
+    }
+</style>
+<!-- Media Sosial & Footer -->
+<section class="contact-section">
+    <h2 class="section-title">Hubungi Kami</h2>
+    <p class="section-subtitle">Pesan sekarang atau ikuti kami di media sosial</p>
+    
+    <div class="social-container">
+        <a href="https://wa.me/6282142442134?text=Halo,%20saya%20ingin%20memesan%20Nugget%20Okara" target="_blank" class="social-link whatsapp">
+            <div class="social-icon">
+                <i class="fab fa-whatsapp"></i>
+            </div>
+            <div class="social-info">
+                <h3>WhatsApp</h3>
+                <p>+62 821 4244 2134</p>
+                <span class="social-desc">Klik untuk chat langsung</span>
+            </div>
+        </a>
+        
+        <a href="https://www.instagram.com/stan_mikir?igsh=cnpnMm90NzRpcnZ2" target="_blank" class="social-link instagram">
+            <div class="social-icon">
+                <i class="fab fa-instagram"></i>
+            </div>
+            <div class="social-info">
+                <h3>Instagram</h3>
+                <p>@stan_mikir</p>
+                <span class="social-desc">Klik untuk follow</span>
+            </div>
+        </a>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-logo">
+            <div class="penguin-mini">
+                <div class="mini-body"></div>
+                <div class="mini-face"></div>
+            </div>
+            <div class="footer-brand">NUGGET OKARA</div>
+        </div>
+        
+        <div class="footer-info">
+            <p><i class="fas fa-map-marker-alt"></i> Produk homemade berkualitas tinggi</p>
+            <p><i class="fas fa-clock"></i> Tersedia setiap hari</p>
+            <p><i class="fas fa-shipping-fast"></i> Pengiriman cepat area sekitar</p>
+        </div>
+        
+        <div class="footer-copyright">
+            <p>&copy; 2023 Nugget Okara. Hak Cipta Dilindungi.</p>
+            <p class="footer-note">Website dibuat dengan <i class="fas fa-heart" style="color:#e74c3c;"></i> untuk promosi produk</p>
+        </div>
+    </div>
+</footer>
+
+<style>
+    .contact-section {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border-radius: 25px;
+        padding: 50px 30px;
+        margin: 50px 0;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+    
+    .social-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .social-link {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 20px;
+        padding: 25px;
+        text-decoration: none;
+        transition: all 0.4s;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        border: 2px solid transparent;
+    }
+    
+    .social-link:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    }
+    
+    .social-link.whatsapp:hover {
+        border-color: #25D366;
+        background: rgba(37, 211, 102, 0.05);
+    }
+    
+    .social-link.instagram:hover {
+        border-color: #E1306C;
+        background: rgba(225, 48, 108, 0.05);
+    }
+    
+    .social-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        color: white;
+        flex-shrink: 0;
+    }
+    
+    .social-link.whatsapp .social-icon {
+        background: linear-gradient(135deg, #25D366, #128C7E);
+    }
+    
+    .social-link.instagram .social-icon {
+        background: linear-gradient(135deg, #833AB4, #E1306C, #FCAF45);
+    }
+    
+    .social-info {
+        flex-grow: 1;
+    }
+    
+    .social-info h3 {
+        font-size: 1.8rem;
+        color: #2c3e50;
+        margin-bottom: 5px;
+    }
+    
+    .social-info p {
+        font-size: 1.3rem;
+        color: #3498db;
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+    
+    .social-desc {
+        font-size: 0.9rem;
+        color: #7f8c8d;
+        font-style: italic;
+    }
+    
+    .footer {
+        background: rgba(0, 0, 0, 0.7);
+        border-radius: 20px 20px 0 0;
+        padding: 40px 30px 20px;
+        margin-top: 60px;
+        backdrop-filter: blur(10px);
+        border-top: 3px solid #87CEEB;
+    }
+    
+    .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        text-align: center;
+    }
+    
+    .footer-logo {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+    
+    .penguin-mini {
+        width: 50px;
+        height: 60px;
+        position: relative;
+    }
+    
+    .mini-body {
+        width: 50px;
+        height: 60px;
+        background: #2c3e50;
+        border-radius: 50% 50% 45% 45%;
+        position: relative;
+    }
+    
+    .mini-face {
+        position: absolute;
+        width: 30px;
+        height: 20px;
+        background: white;
+        border-radius: 50%;
+        top: 20px;
+        left: 10px;
+    }
+    
+    .footer-brand {
+        font-family: 'Fredoka One', cursive;
+        font-size: 2rem;
+        background: linear-gradient(135deg, #87CEEB, #B0E0E6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        letter-spacing: 1px;
+    }
+    
+    .footer-info {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        flex-wrap: wrap;
+        margin-bottom: 30px;
+    }
+    
+    .footer-info p {
+        color: #bdc3c7;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 1.1rem;
+    }
+    
+    .footer-info i {
+        color: #87CEEB;
+    }
+    
+    .footer-copyright {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 20px;
+        color: #95a5a6;
+    }
+    
+    .footer-note {
+        margin-top: 10px;
+        font-size: 0.9rem;
+        color: #7f8c8d;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+    }
+</style>
+<script>
+    // Fungsi untuk membuka WhatsApp
+    function openWhatsApp() {
+        const phoneNumber = "6282142442134";
+        const message = "Halo, saya ingin memesan Nugget Okara. Bisa info lebih lanjut?";
+        const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+        window.open(url, '_blank');
+        
+        // Animasi tombol
+        gsap.to('.whatsapp-btn', {
+            duration: 0.2,
+            scale: 0.95,
+            yoyo: true,
+            repeat: 1
+        });
+    }
+    
+    // Fungsi untuk membuka Instagram
+    function openInstagram() {
+        const url = "https://www.instagram.com/stan_mikir?igsh=cnpnMm90NzRpcnZ2";
+        window.open(url, '_blank');
+        
+        // Animasi tombol
+        gsap.to('.instagram-btn', {
+            duration: 0.2,
+            scale: 0.95,
+            yoyo: true,
+            repeat: 1
+        });
+    }
+    
+    // Animasi saat halaman dimuat
+    document.addEventListener('DOMContentLoaded', function() {
+        // Animasi elemen utama
+        gsap.from('.header', {
+            duration: 1.2,
+            y: -50,
+            opacity: 0,
+            ease: "power3.out"
+        });
+        
+        gsap.from('.composition-section', {
+            duration: 1,
+            y: 30,
+            opacity: 0,
+            delay: 0.3,
+            ease: "back.out(1.2)"
+        });
+        
+        gsap.from('.slogan-section', {
+            duration: 1,
+            y: 30,
+            opacity: 0,
+            delay: 0.5,
+            ease: "back.out(1.2)"
+        });
+        
+        gsap.from('.pricing-section', {
+            duration: 1,
+            y: 30,
+            opacity: 0,
+            delay: 0.7,
+            ease: "back.out(1.2)"
+        });
+        
+        gsap.from('.contact-section', {
+            duration: 1,
+            y: 30,
+            opacity: 0,
+            delay: 0.9,
+            ease: "back.out(1.2)"
+        });
+        
+        // Efek hover pada kartu bahan
+        const ingredientCards = document.querySelectorAll('.ingredient-card');
+        ingredientCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                gsap.to(this, {
+                    duration: 0.3,
+                    scale: 1.05,
+                    boxShadow: "0 15px 30px rgba(0,0,0,0.2)"
+                });
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                gsap.to(this, {
+                    duration: 0.3,
+                    scale: 1,
+                    boxShadow: "0 8px 15px rgba(0,0,0,0.1)"
+                });
+            });
+        });
+        
+        // Efek parallax sederhana pada background
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const woodOverlay = document.querySelector('.wood-overlay');
+            if (woodOverlay) {
+                woodOverlay.style.transform = `translateY(${scrolled * 0.1}px)`;
+            }
+        });
+        
+        // Efek partikel salju (opsional, sesuai tema kutub)
+        createSnowEffect();
+    });
+    
+    // Fungsi untuk efek partikel salju
+    function createSnowEffect() {
+        const snowContainer = document.createElement('div');
+        snowContainer.className = 'snow-container';
+        snowContainer.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        `;
+        document.body.appendChild(snowContainer);
+        
+        // Buat partikel salju
+        for (let i = 0; i < 50; i++) {
+            const snowflake = document.createElement('div');
+            snowflake.className = 'snowflake';
+            snowflake.innerHTML = '❄';
+            snowflake.style.cssText = `
+                position: absolute;
+                color: rgba(255, 255, 255, 0.7);
+                font-size: ${Math.random() * 10 + 10}px;
+                top: -20px;
+                left: ${Math.random() * 100}vw;
+                animation: fall linear infinite;
+                animation-duration: ${Math.random() * 10 + 10}s;
+                animation-delay: ${Math.random() * 5}s;
+            `;
+            
+            // Tambahkan keyframes untuk animasi
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fall {
+                    to {
+                        transform: translateY(100vh) rotate(360deg);
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            snowContainer.appendChild(snowflake);
+        }
+    }
+</script>
+<style>
+    /* Responsiveness */
+    @media (max-width: 1200px) {
+        .container {
+            max-width: 95%;
+            padding: 15px;
+        }
+    }
+    
+    @media (max-width: 992px) {
+        .main-title {
+            font-size: 3.5rem;
+        }
+        
+        .price-amount {
+            font-size: 4rem;
+        }
+        
+        .composition-container {
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        }
+        
+        .social-container {
+            grid-template-columns: 1fr;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .main-title {
+            font-size: 2.8rem;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+        }
+        
+        .header {
+            padding: 20px 15px;
+        }
+        
+        .password-container {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        
+        .password-input {
+            width: 100%;
+        }
+        
+        .slogan-container {
+            grid-template-columns: 1fr;
+        }
+        
+        .price-amount {
+            font-size: 3.5rem;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .cta-container {
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .cta-button {
+            width: 100%;
+            max-width: 300px;
+        }
+        
+        .footer-info {
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .speech-bubble {
+            position: relative;
+            left: 0;
+            top: 20px;
+            margin-top: 20px;
+        }
+        
+        .speech-bubble::before {
+            border-left: 15px solid white;
+            border-right: 15px solid transparent;
+            border-top: 15px solid transparent;
+            border-bottom: 15px solid transparent;
+            left: 50%;
+            top: -25px;
+            transform: translateX(-50%);
+        }
+        
+        .penguin-sticker {
+            flex-direction: column;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .main-title {
+            font-size: 2.2rem;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+        }
+        
+        .composition-container {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .ingredient-card {
+            padding: 20px 10px;
+        }
+        
+        .ingredient-icon {
+            width: 50px;
+            height: 50px;
+            font-size: 1.3rem;
+        }
+        
+        .penguin-body {
+            width: 120px;
+            height: 150px;
+        }
+    }
+    
+    /* Animasi tambahan */
+    @keyframes glow {
+        0%, 100% { filter: brightness(1); }
+        50% { filter: brightness(1.1); }
+    }
+    
+    .price-number {
+        animation: glow 2s infinite;
+    }
+    
+    /* Efek scroll halus */
+    html {
+        scroll-behavior: smooth;
+    }
+    
+    /* Efek loading (opsional) */
+    .loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #1a252f, #2c3e50);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.5s, visibility 0.5s;
+    }
+    
+    .loader.hidden {
+        opacity: 0;
+        visibility: hidden;
+    }
+    
+    .loader-penguin {
+        width: 80px;
+        height: 100px;
+        position: relative;
+    }
+    
+    .loader-penguin .body {
+        width: 80px;
+        height: 100px;
+        background: white;
+        border-radius: 50% 50% 45% 45%;
+        position: relative;
+        animation: loader-bounce 1s infinite alternate;
+    }
+    
+    @keyframes loader-bounce {
+        from { transform: translateY(0); }
+        to { transform: translateY(-20px); }
+    }
+    
+    /* Penyesuaian akhir untuk tema kutub */
+    .ice-gradient {
+        background: linear-gradient(135deg, 
+            rgba(135, 206, 235, 0.1) 0%,
+            rgba(176, 224, 230, 0.1) 25%,
+            rgba(224, 255, 255, 0.1) 50%,
+            rgba(175, 238, 238, 0.1) 75%,
+            rgba(135, 206, 235, 0.1) 100%);
+    }
+    
+    /* Efek kaca (glassmorphism) untuk beberapa elemen */
+    .glass-effect {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    /* Highlight untuk harga */
+    .highlight {
+        position: relative;
+        display: inline-block;
+    }
+    
+    .highlight::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 30%;
+        background: rgba(52, 152, 219, 0.2);
+        z-index: -1;
+        transform: skewX(-15deg);
+    }
+</style>
+
+<!-- Loader (opsional, bisa diaktifkan jika diperlukan) -->
+<div class="loader" id="pageLoader">
+    <div class="loader-penguin">
+        <div class="body"></div>
+    </div>
+</div>
+
+<script>
+    // Loader (opsional)
+    window.addEventListener('load', function() {
+        const loader = document.getElementById('pageLoader');
+        if (loader) {
+            setTimeout(() => {
+                loader.classList.add('hidden');
+            }, 1000);
+        }
+    });
+    
+    // Tambahkan efek ketik pada judul (opsional)
+    function typeWriterEffect() {
+        const title = document.querySelector('.main-title');
+        if (title) {
+            const text = title.textContent;
+            title.textContent = '';
+            let i = 0;
+            
+            function type() {
+                if (i < text.length) {
+                    title.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, 100);
+                }
+            }
+            
+            // Mulai efek setelah halaman dimuat
+            setTimeout(type, 500);
+        }
+    }
+    
+    // Panggil efek ketik jika diinginkan
+    // typeWriterEffect();
+</script>
